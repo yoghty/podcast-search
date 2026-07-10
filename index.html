@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>播客搜搜 · 发现你喜欢的播客</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-logo">🎧</span>
+        <div class="brand-text">
+          <h1>播客搜搜</h1>
+          <p>按热度、分类、作者、标签，快速找到你的下一档播客</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="text" placeholder="搜索播客名称、作者、标签或简介…" autocomplete="off" />
+        <button id="clearSearch" class="clear-btn" title="清空" hidden>✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 筛选与排序栏 -->
+    <section class="controls">
+      <div class="control-group">
+        <label class="control-label">数据来源</label>
+        <div class="segmented">
+          <button id="sourceLocal" class="seg active" data-source="local">示例数据</button>
+          <button id="sourceLive" class="seg" data-source="live">实时 Apple</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="authorFilter">作者</label>
+        <select id="authorFilter" class="select">
+          <option value="">全部作者</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="sortSelect">排序</label>
+        <select id="sortSelect" class="select">
+          <option value="listeners-desc">听众热度（高 → 低）</option>
+          <option value="listeners-asc">听众热度（低 → 高）</option>
+          <option value="rating-desc">评分最高</option>
+          <option value="episodes-desc">期数最多</option>
+          <option value="updated-desc">最近更新</option>
+          <option value="title-asc">名称（A → Z）</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 内容分类 -->
+    <section class="filter-block">
+      <div class="filter-block-head">
+        <span class="filter-title">内容分类</span>
+        <span id="liveHint" class="live-hint" hidden>● 实时数据</span>
+      </div>
+      <div id="categoryFilter" class="chip-row"></div>
+    </section>
+
+    <!-- 标签云 -->
+    <section class="filter-block">
+      <div class="filter-block-head">
+        <span class="filter-title">标签云</span>
+        <span id="activeTagLabel" class="active-tag-label" hidden></span>
+      </div>
+      <div id="tagCloud" class="tag-cloud"></div>
+    </section>
+
+    <!-- 结果统计 -->
+    <div class="result-bar">
+      <span id="resultCount">共 0 档播客</span>
+      <div class="result-actions">
+        <button id="favBtn" class="fav-view-btn">♥ 我的收藏 (<span id="favCount">0</span>)</button>
+        <button id="resetBtn" class="reset-btn" hidden>重置筛选</button>
+      </div>
+    </div>
+
+    <!-- 加载态 -->
+    <div id="loading" class="loading" hidden>
+      <span class="spinner"></span> 正在加载实时播客…
+    </div>
+
+    <!-- 播客卡片网格 -->
+    <section id="grid" class="grid"></section>
+
+    <!-- 空状态 -->
+    <div id="emptyState" class="empty-state" hidden>
+      <span class="empty-emoji">🪐</span>
+      <p>没有匹配的播客，换个关键词或筛选条件试试？</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>播客搜搜 · 示例数据可替换为真实数据；实时数据来自 Apple Podcasts（iTunes API）</p>
+  </footer>
+
+  <!-- 详情弹窗 -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close title="关闭">✕</button>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
